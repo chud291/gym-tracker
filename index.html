@@ -50,8 +50,8 @@ function dayEditor(){
 let showSetup=!S.setupDone;
 function setupScreen(){
  const fields=Object.entries(groups).map(([group,ids])=>'<fieldset><legend>'+group+'</legend>'+ids.map(id=>{
-  const e=E[id], goal=S.goals?.[id]??e[2];
-  return '<div class="setup-exercise"><strong>'+e[0]+'</strong><div class="row"><label>Starting weight (lb)<input name="weight-'+id+'" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Optional" value="'+(S.base[id]??e[1]??'')+'"></label><label>Target '+(id==='plank'?'seconds':'reps')+' per set<input name="goal-'+id+'" type="number" min="1" step="1" inputmode="numeric" value="'+goal+'"></label></div></div>';
+  const e=E[id], goal=S.goals?.[id]??'';
+  return '<div class="setup-exercise"><strong>'+e[0]+'</strong><div class="row"><label>Starting weight (lb)<input name="weight-'+id+'" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Optional" value="'+(S.base[id]??e[1]??'')+'"></label><label>Target '+(id==='plank'?'seconds':'reps')+' per set<input name="goal-'+id+'" type="number" min="1" step="1" inputmode="numeric" placeholder="'+e[2]+'–'+e[3]+'" value="'+goal+'"></label></div></div>';
  }).join('')+'</fieldset>').join('');
  return '<section class="setup"><h2>Set up your workouts</h2><p>Enter the weight you can start with and the reps you want to hit per set. For bodyweight exercises, use 0 lb.</p><form onsubmit="finishSetup(event)"><div class="row setup-actions"><button class="primary">Go to workouts</button><button type="button" onclick="finishSetup()">Skip</button></div>'+fields+'<button class="primary">Go to workouts</button></form></section>';
 }
@@ -63,7 +63,7 @@ function finishSetup(event){
   for(const [id,e] of Object.entries(E)){
    const weight=data.get('weight-'+id),goal=data.get('goal-'+id);
    if(weight!=='')S.base[id]=Number(weight);else delete S.base[id];
-   if(goal!==''&&Number(goal)!==e[2])S.goals[id]=Number(goal);else delete S.goals[id];
+   if(goal!=='')S.goals[id]=Number(goal);else delete S.goals[id];
   }
  }
  S.setupDone=true;showSetup=false;tab='Workout';save();render();window.scrollTo(0,0);
