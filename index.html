@@ -20,7 +20,7 @@ button.active,.primary{background:#83c7ff;color:#102639}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #83c7ff;outline-offset:2px}
 .muscle-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.muscle-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px;background:#263449;border-radius:3px}.muscle-options input{width:18px;height:18px;margin:0;accent-color:#83c7ff}#day-editor{margin:8px 0 14px}#day-editor summary{min-height:34px;align-content:center}[hidden]{display:none!important}.setup .setup-actions{margin:15px 0}.setup fieldset{margin:16px 0;border:1px solid #37485c;border-radius:4px;padding:10px}.setup legend{color:#83c7ff;font-weight:700;padding:0 4px}.setup-exercise{padding:10px 0;border-bottom:1px solid #37485c}.setup-exercise:last-child{border-bottom:0}.setup-exercise .row{margin-top:7px}.setup-exercise input{min-height:44px}.kickoff{margin:12px 0;padding:10px 12px;border-left:3px solid #83c7ff;background:#1b2839;font-size:14px}.kickoff p{margin:4px 0 0;color:#c5d5e7}.kickoff strong{color:#a8d9ff}.circle-map{display:block;height:280px;margin:8px auto}.muscle-region{stroke:#111720;stroke-width:1.5;cursor:pointer}.muscle-region:hover{stroke:#e5f3ff}.circle-actions,.circle-groups{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.circle-actions label{flex-basis:100%}.circle-groups button{padding:8px 10px}.circle-map+div{justify-content:center}nav button{font-size:clamp(11px,3.3vw,14px)}
 main{padding-bottom:170px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:center;padding:4px 6px calc(4px + env(safe-area-inset-bottom));margin:0;border-top:1px solid #37485c;gap:3px;z-index:5}nav button{max-width:102px;min-height:53px;display:grid;justify-items:center;align-content:center;gap:4px;white-space:nowrap;background:transparent;color:#b2c4d9;border:0;font-size:clamp(9px,2.65vw,13px);padding:4px 1px}nav button.active{background:#1d3045;color:#83c7ff;border-bottom:2px solid #83c7ff}nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.timer{bottom:calc(62px + env(safe-area-inset-bottom));z-index:4;padding:7px 10px;flex-wrap:wrap}.timer button{padding:6px 10px}.timer #rest-status:not(:empty){flex-basis:100%;order:1;text-align:center;color:#a8d9ff;font-size:13px}.timer-ready{color:#83c7ff}.sound-toggle{display:flex;align-items:center;gap:8px;margin:10px 0}.sound-toggle input{width:20px;height:20px;margin:0}.session-actions{margin:14px 0}.session-actions span{font-size:13px;color:#b2c4d9}button:disabled{opacity:.45;cursor:default}.daily>h2{font-size:36px}.date-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.date-controls label{font-size:15px;text-align:center;font-weight:700}.date-controls input{margin:5px 0 0;padding:6px;width:auto;max-width:100%;font-size:13px}.date-controls button{font-size:25px;padding:0}.day-totals,.day-card header,.day-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.day-totals{margin:14px 0;text-align:center;background:#1b2839;border:1px solid #37485c;padding:10px}.day-totals strong{color:#83c7ff;font-size:23px}.day-card{border:1px solid #83c7ff}.day-card header{align-items:center;grid-template-columns:minmax(0,1fr) auto;padding-bottom:10px;border-bottom:1px solid #37485c}.day-card header h3{margin:0 0 4px}.day-card header span{background:#83c7ff;color:#102639;font-size:12px;font-weight:800;padding:5px 7px}.day-exercise h4{margin:12px 0 7px}.day-sets div{border:1px solid #43576f;background:#1b2839;padding:8px 5px;text-align:center;font-weight:700;font-size:14px}
-.day-card-actions{display:grid;justify-items:end;gap:4px}.day-card header .delete-workout{min-height:44px;background:#2c202c;border:1px solid #85515f;color:#ffccd2;padding:5px 8px;font-size:13px;font-weight:700;white-space:nowrap}.undated-workouts{margin-top:24px}.undated-workouts .day-card{border-color:#506781}.rest-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}.timer #custom-rest{font-variant-numeric:tabular-nums;border-color:#83c7ff}.timer{gap:6px}.timer button{padding-inline:8px}@media (pointer:coarse),(max-width:700px){main input,main select,main textarea,.logger .sets input,.date-controls input{font-size:16px}}.app-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.app-version{color:#b2c4d9;font-size:13px;font-variant-numeric:tabular-nums}html,body{touch-action:pan-x pan-y}</style><main><!-- For every release, bump the visible vX.X.X version and the service-worker cache version together. Patch for fixes, minor for features, major for overhauls. --><header class="app-heading"><h1>Gym Log</h1><span class="app-version" aria-label="App version 3.0.2">v3.0.2</span></header><nav id="nav" aria-label="Main navigation"></nav><div id="view"><section><h2>Loading workout tracker…</h2><p>If this stays visible, open the published website in Safari rather than a file preview.</p><p>Mon: chest + triceps<br>Tue: back + biceps<br>Wed: legs + core<br>Thu: chest + shoulders + triceps<br>Fri: back + biceps + light legs</p></section></div></main><div class="timer"><strong id="clock">0:00</strong><span id="rest-status" role="status" aria-live="polite"></span><button onclick="timer(90)">90s</button><button onclick="timer(180)">3 min</button><button id="custom-rest" onclick="timer(restOptions.duration)" aria-label="Start custom rest timer">Custom</button><button onclick="timer(0)">Stop</button></div><script>
+.day-card-actions{display:grid;justify-items:end;gap:4px}.day-card header .delete-workout{min-height:44px;background:#2c202c;border:1px solid #85515f;color:#ffccd2;padding:5px 8px;font-size:13px;font-weight:700;white-space:nowrap}.undated-workouts{margin-top:24px}.undated-workouts .day-card{border-color:#506781}.rest-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}.timer #custom-rest{font-variant-numeric:tabular-nums;border-color:#83c7ff}.timer{gap:6px}.timer button{padding-inline:8px}@media (pointer:coarse),(max-width:700px){main input,main select,main textarea,.logger .sets input,.date-controls input{font-size:16px}}.app-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.app-version{color:#b2c4d9;font-size:13px;font-variant-numeric:tabular-nums}html,body{touch-action:pan-x pan-y}.circle-panel{margin:12px 0;padding:12px;background:#1b2839;border:1px solid #43576f}.circle-choice{display:flex;align-items:center;min-height:44px;gap:8px;border-bottom:1px solid #37485c}.circle-choice input{width:18px;height:18px;margin:0;accent-color:#83c7ff}.circle-choice strong{margin-left:auto}.circle-preview-button{margin-top:8px}.circle-members small{display:block}</style><main><!-- For every release, bump the visible vX.X.X version and the service-worker cache version together. Patch for fixes, minor for features, major for overhauls. --><header class="app-heading"><h1>Gym Log</h1><span class="app-version" aria-label="App version 3.1.0">v3.1.0</span></header><nav id="nav" aria-label="Main navigation"></nav><div id="view"><section><h2>Loading workout tracker…</h2><p>If this stays visible, open the published website in Safari rather than a file preview.</p><p>Mon: chest + triceps<br>Tue: back + biceps<br>Wed: legs + core<br>Thu: chest + shoulders + triceps<br>Fri: back + biceps + light legs</p></section></div></main><div class="timer"><strong id="clock">0:00</strong><span id="rest-status" role="status" aria-live="polite"></span><button onclick="timer(90)">90s</button><button onclick="timer(180)">3 min</button><button id="custom-rest" onclick="timer(restOptions.duration)" aria-label="Start custom rest timer">Custom</button><button onclick="timer(0)">Stop</button></div><script>
 const E={bench:['Bench press',null,5,8,5,'Feet planted; lower slowly. Use a spotter or safety arms.'],incline:['Incline DB press',null,8,12,2.5,'Bench at 30°; press smoothly.'],fly:['Pec deck',null,10,15,5,'Soft elbows; bring arms together.'],rope:['Rope pushdown',null,10,15,5,'Elbows tucked; straighten arms.'],lat:['Lat pulldown',null,8,12,5,'Pull toward upper chest; no swinging.'],row:['Seated cable row',null,8,12,5,'Pull toward stomach; torso steady.'],curl:['DB curls',null,5,10,2.5,'Per dumbbell; elbows still.'],hammer:['Hammer curls',null,10,12,2.5,'Palms face each other.'],leg:['Leg press',null,10,12,5,'Back supported; avoid locking knees.'],ext:['Leg extension',null,10,15,5,'Align knees with pivot.'],ham:['Hamstring curl',null,10,15,5,'Bend knees; control return.'],calf:['Calf raise',null,12,15,5,'Rise onto toes; lower slowly.'],plank:['Plank',null,20,30,0,'Keep torso straight; breathe. Seconds, not reps.'],chest:['Machine chest press',null,5,10,5,'Handles at chest height; use same machine setting.'],shoulder:['DB shoulder press',null,8,12,2.5,'Press overhead without arching back.'],lateral:['Lateral raise',null,12,15,2.5,'Raise to shoulder height; soft elbows.'],tri:['Overhead triceps extension',null,10,12,2.5,'Light weight; elbows steady.'],reverse:['Reverse pec deck',null,12,15,5,'Open arms with soft elbows.'],preacher:['Preacher curl',null,5,10,5,'Upper arms supported; no jerking.'],squat:['Bodyweight squat',null,10,15,0,'Sit between hips; knees track toes.']};const D=[['Chest + triceps','bench','incline','fly','rope'],['Back + biceps','lat','row','curl','hammer'],['Legs + core','leg','ext','ham','calf','plank'],['Chest + shoulders + triceps','chest','shoulder','lateral','tri'],['Back + biceps + light legs','lat','row','reverse','preacher','squat']];const days=['Mon','Tue','Wed','Thu','Fri'];let S={logs:{},base:{},week:1,day:0};let storage=true;try{let a=localStorage.getItem('gym8v1');if(a)S=JSON.parse(a)}catch(e){storage=false}let tab='Workout',selected='bench',metric='weight';const $=id=>document.getElementById(id);function save(){try{localStorage.setItem('gym8v1',JSON.stringify(S))}catch(e){storage=false} }function key(w,d,id){return `${w}-${d}-${id}`}function records(id){
  const legacy=Object.entries(S.logs).filter(([k,v])=>k.endsWith('-'+id)&&v.done).sort((a,b)=>{let x=a[0].split('-'),y=b[0].split('-');return +x[0]-+y[0]||+x[1]-+y[1]});
  const workouts=[...(S.sessions??[]),...Object.values(S.active??{})].sort((a,b)=>(a.finished??a.started)-(b.finished??b.started));
@@ -153,22 +153,13 @@ function exportCircle(){
  if(!circle.name){$('circle-status').textContent='Enter a display name first.';return}
  const scores=circleScores();
  if(!Object.keys(scores).length){$('circle-status').textContent='Save a weighted set of 3–12 reps first.';return}
- const url=URL.createObjectURL(new Blob([JSON.stringify({type:'gym-circle-scores',version:2,id:circle.id,name:circle.name,scores})],{type:'application/json'}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify({type:'gym-circle-scores',version:2,id:circle.id,name:circle.name,scores,sharedAt:Date.now()})],{type:'application/json'}));
  const link=document.createElement('a');link.href=url;link.download='gym-circle-scores.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  $('circle-status').textContent='Scorecard downloaded. You can send it to your circle.';
 }
 async function importCircle(input){
- try{
-  const file=input.files[0];if(!file)return;
-  if(file.size>10000)throw Error();
-  const data=JSON.parse(await file.text());
-  if(data.type!=='gym-circle-scores'||data.version!==2||typeof data.id!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(data.id)||typeof data.name!=='string'||!data.name.trim()||data.name.length>24||!data.scores||typeof data.scores!=='object')throw Error();
-  const entries=Object.entries(data.scores);
-  if(!entries.length||entries.some(([id,n])=>!Object.hasOwn(E,id)||isBodyweight(id)||!Number.isInteger(n)||n<1||n>10000))throw Error();
-  const id=data.id.toLowerCase();if(id===circle.id)throw Error();
-  const name=data.name.trim();circle.members={...circle.members,[id]:{name,scores:Object.fromEntries(entries)}};
-  saveCircle();render();$('circle-status').textContent='Imported '+name+'’s scorecard.';
- }catch{$('circle-status').textContent='Could not import this scorecard. Choose a Gym Log scorecard from another person.'}
+ try{const file=input.files[0];if(!file)return;if(file.size>10000)throw Error();incomingCircle=validCircle(JSON.parse(await file.text()));sharingCircle=false;render();$('circle-incoming').focus()}
+ catch{circleStatus('Could not import this Gym Log scorecard.')}
 }
 function circlePeople(){
  const people=Object.entries(circle.members).filter(([,member])=>member.name&&member.scores).map(([id,member])=>[memberLabel(member.name,id),member.scores]);
@@ -210,16 +201,109 @@ function bodyMap(results){
  '<g fill="#a9b8cb" font-size="10" text-anchor="middle"><text x="60" y="175">Front</text><text x="165" y="175">Back</text></g></svg>';
 }
 function showCircleGroup(group){circleGroup=group;render();$('circle-'+group).focus()}
-async function copyCircleLink(){
- try{await navigator.clipboard.writeText(new URL('./',location.href).href);$('circle-status').textContent='Link copied. Only people approved by the host can sign in to a private deployment.'}
- catch{$('circle-status').textContent='Copy the Gym Log link from the browser address bar.'}
+
+let incomingCircle=null;
+let sharingCircle=false;
+const circleFragment='#circle=';
+const sourceLink=()=>new URL(location.protocol==='file:'?'./index.html':'./',location.href);
+function validCircle(data){
+ if(data?.type!=='gym-circle-scores'||data.version!==2||typeof data.id!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(data.id)||typeof data.name!=='string'||!data.name.trim()||data.name.length>24||!data.scores||typeof data.scores!=='object'||Array.isArray(data.scores))throw Error();
+ const entries=Object.entries(data.scores);
+ if(!entries.length||entries.some(([id,n])=>!Object.hasOwn(E,id)||isBodyweight(id)||!Number.isInteger(n)||n<1||n>10000))throw Error();
+ const sharedAt=data.sharedAt==null?null:data.sharedAt;
+ if(sharedAt!==null&&(!Number.isSafeInteger(sharedAt)||sharedAt<=0||sharedAt>Date.now()+86400000))throw Error();
+ return {type:data.type,version:2,id:data.id.toLowerCase(),name:data.name.trim(),scores:Object.fromEntries(entries),sharedAt};
 }
+function encodeCircle(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+function readCircleLink(value){
+ const link=new URL(value.trim());
+ const target=sourceLink();
+ if(link.origin!==target.origin||(link.pathname!==target.pathname&&link.pathname!==target.pathname+'index.html')||!link.hash.startsWith(circleFragment))throw Error();
+ const token=link.hash.slice(circleFragment.length);
+ if(!/^[A-Za-z0-9_-]{1,2200}$/.test(token))throw Error();
+ const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+ return validCircle(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+}
+function circleStatus(message){$('circle-status').textContent=message}
+function reviewCircleLink(value){
+ try{incomingCircle=readCircleLink(value);sharingCircle=false;render();$('circle-incoming').focus()}
+ catch{circleStatus('That link is not a valid Gym Log scorecard.')}
+}
+function acceptCircle(){
+ const card=incomingCircle;
+ if(!card||card.id===circle.id)return;
+ const existing=circle.members[card.id];
+ if(existing?.sharedAt&&(!card.sharedAt||card.sharedAt<existing.sharedAt)){circleStatus('You already have a newer scorecard from '+card.name+'.');return}
+ circle.members[card.id]={name:card.name,scores:card.scores,sharedAt:card.sharedAt};
+ saveCircle();closeCircleReview();circleStatus((existing?'Updated ':'Added ')+card.name+'’s scorecard.');
+}
+function closeCircleReview(){
+ incomingCircle=null;
+ if(location.hash.startsWith(circleFragment))history.replaceState(null,'',location.pathname+location.search);
+ render();
+}
+function startCircleShare(){
+ const name=$('circle-name').value.trim().slice(0,24);
+ if(!name){circleStatus('Enter a display name first.');$('circle-name').focus();return}
+ if(!Object.keys(circleScores()).length){circleStatus('Save a weighted set of 3–12 reps first.');return}
+ circle.name=name;saveCircle();sharingCircle=true;render();$('circle-share-form').focus();
+}
+function circleCardLink(form){
+ const scores=circleScores();
+ const picked=new FormData(form).getAll('lift').filter(id=>Object.hasOwn(scores,id));
+ if(!picked.length){circleStatus('Choose at least one lift to share.');return ''}
+ const data=validCircle({type:'gym-circle-scores',version:2,id:circle.id,name:circle.name,scores:Object.fromEntries(picked.map(id=>[id,scores[id]])),sharedAt:Date.now()});
+ const link=sourceLink();link.hash=circleFragment+encodeCircle(data);
+ return link.href;
+}
+async function sendCircleLink(form,share){
+ const value=circleCardLink(form);if(!value)return;
+ if(share&&typeof navigator.share==='function'){
+  try{await navigator.share({title:'Gym Log scorecard',url:value});circleStatus('Score link shared.');return}catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(value);circleStatus('Score link copied. Paste it into a message to your friend.')}
+ catch{$('circle-manual-link').hidden=false;$('circle-manual-link').value=value;$('circle-manual-link').select();circleStatus('Copy this score link to share it.')}
+}
+function sharedStamp(timestamp){return timestamp?new Date(timestamp).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Date unavailable'}
+function circleSharePanel(){
+ if(!sharingCircle)return '';
+ const scores=circleScores();
+ return '<form id="circle-share-form" tabindex="-1" class="circle-panel" onsubmit="event.preventDefault();sendCircleLink(this,true)"><h3>Preview your score link</h3><p>Sharing as <strong>'+escapeCircle(memberLabel(circle.name,circle.id))+'</strong>. Anyone with this link can read the selected scores.</p>'+
+ Object.entries(scores).map(([id,n])=>'<label class="circle-choice"><input type="checkbox" name="lift" value="'+id+'" checked> '+E[id][0]+' <strong>'+n+' lb</strong></label>').join('')+
+ '<div class="circle-actions"><button class="primary">Share link</button><button type="button" onclick="sendCircleLink(this.form,false)">Copy link</button><button type="button" onclick="sharingCircle=false;render()">Close</button></div><input id="circle-manual-link" readonly hidden aria-label="Score link"></form>';
+}
+function incomingPanel(){
+ if(!incomingCircle)return '';
+ const card=incomingCircle;
+ return '<div id="circle-incoming" tabindex="-1" class="circle-panel"><h3>'+escapeCircle(memberLabel(card.name,card.id))+'</h3><p class="muted">Shared '+sharedStamp(card.sharedAt)+'</p><ul>'+
+ Object.entries(card.scores).map(([id,n])=>'<li>'+E[id][0]+' · '+n+' lb</li>').join('')+'</ul><div class="circle-actions">'+
+ (card.id===circle.id?'<p>This is your own scorecard.</p>':'<button class="primary" onclick="acceptCircle()">Add to my Circle</button>')+
+ '<button onclick="closeCircleReview()">Dismiss</button></div></div>';
+}
+function openCircleFragment(){
+ if(!location.hash.startsWith(circleFragment))return;
+ tab='Circle';showSetup=false;
+ try{incomingCircle=readCircleLink(location.href);sharingCircle=false;render();$('circle-incoming').focus()}
+ catch{render();circleStatus('That link is not a valid Gym Log scorecard.')}
+}
+
 function circleView(){
  const data=Object.fromEntries(Object.keys(groups).map(group=>[group,circleResult(group)]));
  const selectedResult=data[circleGroup];
  const summary=selectedResult.leaders.length===1?escapeCircle(selectedResult.leaders[0])+' leads':selectedResult.matches.length?'Tied':'No comparable lifts yet';
- const members=Object.entries(circle.members).filter(([,member])=>member.name).map(([id,member])=>memberLabel(member.name,id));
- return '<section><h2>Gym Circle</h2><p class="muted">Share a scorecard with friends to compare the same lifts. Scorecards contain your display name and estimated scores. Your workout log stays on this device. Each nickname gets a personal suffix so matching nicknames stay distinct.</p><label>Display name<input id="circle-name" maxlength="24" value="'+escapeCircle(circle.name)+'"></label>' + (circle.name ? '<p>Your handle: <strong>'+escapeCircle(memberLabel(circle.name,circle.id))+'</strong></p>' : '') + '<div class="circle-actions"><button onclick="circleName()">Save display name</button><button onclick="copyCircleLink()">Copy app link</button><button onclick="exportCircle()">Download my scorecard</button><label>Import a friend’s scorecard<input type="file" accept=".json,application/json" onchange="importCircle(this)"></label></div><p id="circle-status" role="status"></p>'+(members.length?'<p>Imported scorecards: '+members.map(escapeCircle).join(', ')+'</p>':'')+'</section>'+
+
+ const members=Object.entries(circle.members).filter(([,member])=>member.name);
+ return '<section><h2>Gym Circle</h2><p class="muted">Compare lifts with friends. Your workout history stays on this device.</p>'+incomingPanel()+
+ '<label>Display name<input id="circle-name" maxlength="24" value="'+escapeCircle(circle.name)+'"></label>'+(circle.name?'<p>Your handle: <strong>'+escapeCircle(memberLabel(circle.name,circle.id))+'</strong></p>':'')+
+ '<div class="circle-actions"><button class="primary" onclick="startCircleShare()">Share score</button><button onclick="circleName()">Save display name</button></div>'+
+ circleSharePanel()+
+ '<form onsubmit="event.preventDefault();reviewCircleLink(this.elements.link.value)"><label>Friend’s score link<input name="link" type="url" required autocomplete="off" placeholder="Paste a Gym Log link"></label><button class="circle-preview-button">Preview link</button></form>'+
+ '<p id="circle-status" role="status"></p>'+
+ (members.length?'<ul class="circle-members">'+members.map(([id,member])=>'<li>'+escapeCircle(memberLabel(member.name,id))+'<small>Last shared: '+sharedStamp(member.sharedAt)+'</small></li>').join('')+'</ul>':'')+
+ '<details><summary>Scorecard files</summary><div class="circle-actions"><button onclick="exportCircle()">Download my scorecard</button><label>Import a file<input type="file" accept=".json,application/json" onchange="importCircle(this)"></label></div></details></section>'+
  '<section><h2>Muscle matchups</h2>'+bodyMap(data)+'<p class="muted">Highlight = a group leader. Choose a muscle to see who leads and which lifts counted.</p><div class="circle-groups">'+Object.keys(groups).map(group=>'<button id="circle-'+group+'" class="'+(group===circleGroup?'active':'')+'" aria-pressed="'+(group===circleGroup)+'" onclick="showCircleGroup(\''+group+'\')">'+group+'</button>').join('')+'</div><h3>'+circleGroup+' · '+summary+'</h3>'+
  (selectedResult.matches.length?'<ul>'+selectedResult.matches.map(match=>'<li><strong>'+match.exercise+'</strong> · '+match.ranks.map(([name,score])=>escapeCircle(name)+' '+score).join(' / ')+'</li>').join('')+'</ul>':'<p class="muted">Two people need scores for the same weighted exercise. Core has no ranked weighted exercises in this program.</p>')+
  '<details><summary>How scoring works</summary><p>Gym Log estimates a strength score in pounds from your best set of 3–12 reps. Each matched exercise counts once. The person who leads on the most matched exercises leads the muscle group. Ties stay neutral. Use the same equipment and weight conventions when comparing.</p></details></section>';
@@ -234,7 +318,7 @@ const dailyNav={
  Plan:'<path d="M6 4h12v16H6zM9 9h6m-6 4h6m-6 4h4"/>',
  Settings:'<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/>'
 };
-function moveTab(t){tab=t;if(t==='Daily Log')logDate=dayStamp(new Date());render();window.scrollTo(0,0)}
+function moveTab(t){tab=t;if(t==='Workout'&&!S.setupDone)showSetup=true;if(t==='Daily Log')logDate=dayStamp(new Date());render();window.scrollTo(0,0)}
 function navButton(t){return '<button '+(tab===t?'class="active" aria-current="page"':'')+' onclick="moveTab(\''+t+'\')"><svg viewBox="0 0 24 24" aria-hidden="true">'+dailyNav[t]+'</svg><span>'+t+'</span></button>'}
 function dayStamp(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 let logDate=dayStamp(new Date());
@@ -407,4 +491,4 @@ document.addEventListener('touchmove',event=>{if(event.touches.length>1)preventP
 document.addEventListener('wheel',event=>{if(event.ctrlKey)preventPageZoom(event)},{passive:false});
 updateCustomTimer();setInterval(tick,250);document.addEventListener('visibilitychange',tick);
 
-render();if("serviceWorker" in navigator && location.protocol === "https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script></html>
+render();openCircleFragment();window.addEventListener('hashchange',openCircleFragment);if("serviceWorker" in navigator && location.protocol === "https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script></html>
